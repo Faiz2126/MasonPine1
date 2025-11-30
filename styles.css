@@ -1,0 +1,44 @@
+/* * Mason Pine Hotel Styles
+ * File: style.css
+ * ----------------------------------------------------
+ * Catatan: File ini berisi CSS khusus dan penyesuaian untuk 
+ * Tailwind CSS. Pastikan file ini dimuat di setiap halaman HTML.
+ */
+
+/* Custom Styling for Luxury Feel */
+body {
+    background: linear-gradient(135deg, #f0f0f5 0%, #e0e0e8 100%);
+    color: #1E293B; /* Charcoal body text */
+}
+
+/* Background for the Home Page Hero Section */
+
+/* Luxury Shadow Effect */
+.luxury-shadow {
+    box-shadow: 0 10px 30px rgba(30, 41, 59, 0.1), 0 4px 6px rgba(30, 41, 59, 0.05);
+}
+
+/* Glassmorphism Effect */
+.glassmorphism-card {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+.glassmorphism-card:hover {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Custom scrollbar for elegance */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-thumb {
+    background-color: #C9B16E;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+    background: #f0f0f5;
+}

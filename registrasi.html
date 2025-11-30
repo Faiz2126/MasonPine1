@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mason Pine Hotel - Registrasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display','serif'] },
+          colors: { 'charcoal': '#1E293B', 'gold-accent': '#C9B16E', 'gold-light': '#F5E6CC', 'soft-white': '#F9FAFB' }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen font-sans">
+
+<header class="fixed top-0 left-0 w-full z-50 p-4 luxury-shadow bg-soft-white/80 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto flex justify-between items-center">
+    <a href="index.html" class="text-2xl font-serif font-extrabold text-charcoal tracking-wider">Mason <span class="text-gold-accent">Pine</span></a>
+    <nav class="flex space-x-8 text-sm font-semibold uppercase">
+      <a href="index.html" class="text-charcoal">Home</a>
+      <a href="registrasi.html" class="text-gold-accent border-b-2 border-gold-accent">Registrasi</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pt-24 max-w-4xl mx-auto p-4">
+  <section class="py-12">
+    <h2 class="text-4xl font-serif text-center mb-8 text-charcoal">Registrasi Check‑In</h2>
+
+    <div class="bg-soft-white/80 p-8 glassmorphism-card luxury-shadow">
+      <p class="text-sm text-gray-600 mb-6 text-center">Langkah 1: Pilih kamar yang Anda inginkan (1–10). Langkah 2: Lanjut registrasi dengan scan e‑KTP atau input manual. Tersedia tombol random (uji).</p>
+
+      <!-- STEP 1: Pilih kamar -->
+      <div id="step-room" class="mb-6">
+        <label class="block text-sm font-medium text-charcoal mb-2">Pilih Kamar (1–10)</label>
+        <div class="flex gap-3 items-center">
+          <select id="room-select" class="flex-1 p-3 rounded-lg border-2 border-gray-300 bg-white/50">
+            <option value="">-- Memuat --</option>
+          </select>
+          <button id="refresh-rooms" type="button" class="px-3 py-2 bg-charcoal text-white rounded-lg">Refresh</button>
+          <button id="proceed-btn" type="button" disabled class="px-3 py-2 bg-gold-accent text-charcoal rounded-lg font-semibold">Pilih & Lanjut</button>
+        </div>
+        <p id="room-hint" class="text-xs text-gray-500 mt-2">Kamar terisi akan tampil "Terisi" dan tidak bisa dipilih.</p>
+      </div>
+
+      <!-- STEP 2: Registrasi (disembunyikan sebelum kamar dipilih) -->
+      <div id="step-form" class="hidden border-t pt-6 mt-6">
+        <div class="mb-4 flex items-center justify-between">
+          <h3 class="text-xl font-semibold text-charcoal">Form Registrasi</h3>
+          <div class="flex gap-2 items-center">
+            <button id="random-all" type="button" class="px-3 py-1 bg-gray-200 rounded-md">Random All</button>
+            <span id="picked-room" class="text-sm text-gray-600"></span>
+          </div>
+        </div>
+
+        <!-- NFC area -->
+        <div class="mb-6 p-4 rounded-xl border border-gold-accent/40 bg-charcoal/5 text-center">
+          <div class="flex gap-3 justify-center items-center">
+            <button id="nfc-scan-button" type="button" class="px-3 py-2 bg-charcoal text-white rounded-lg">Scan e‑KTP (NFC)</button>
+            <button id="nfc-simulate-button" type="button" class="px-3 py-2 bg-gray-200 rounded-lg">Simulate (ID only)</button>
+          </div>
+          <div id="nfc-status" class="text-xs text-gray-600 mt-2 h-4"></div>
+        </div>
+
+        <form id="registrasi-form" class="space-y-4">
+          <!-- ID e-KTP -->
+          <div>
+            <label class="text-sm font-medium text-charcoal mb-1">ID e‑KTP</label>
+            <div class="flex gap-2">
+              <input id="id-ektp-input" type="text" placeholder="ID eKTP (huruf & angka saja)" class="flex-1 p-3 rounded-lg border-2 border-gray-300 bg-white/50">
+              <button type="button" class="px-3 py-2 bg-gray-200 rounded-md" data-rand="id-ektp">Random</button>
+            </div>
+            <p class="text-xs text-gray-500 mt-1">Hanya huruf dan angka (alfanumerik). Tanda baca/karakter khusus otomatis dibuang.</p>
+          </div>
+
+          <!-- NIK -->
+          <div>
+            <label class="text-sm font-medium text-charcoal mb-1">NIK (16 digit)</label>
+            <div class="flex gap-2">
+              <input id="nik-input" type="text" placeholder="NIK" class="flex-1 p-3 rounded-lg border-2 border-gray-300 bg-white/50">
+              <button type="button" class="px-3 py-2 bg-gray-200 rounded-md" data-rand="nik">Random</button>
+            </div>
+          </div>
+
+          <!-- NAME + PLACE -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label class="text-sm font-medium text-charcoal mb-1">Nama</label>
+              <div class="flex gap-2"><input id="nama" class="flex-1 p-3 rounded-lg border-2 border-gray-300 bg-white/50"><button type="button" class="px-3 py-2 bg-gray-200 rounded-md" data-rand="nama">Random</button></div>
+            </div>
+            <div>
+              <label class="text-sm font-medium text-charcoal mb-1">Tempat Lahir</label>
+              <div class="flex gap-2"><input id="tempat-lahir" class="flex-1 p-3 rounded-lg border-2 border-gray-300 bg-white/50"><button type="button" class="px-3 py-2 bg-gray-200 rounded-md" data-rand="tempat">Random</button></div>
+            </div>
+          </div>
+
+          <!-- DOB + Blood -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label class="text-sm font-medium text-charcoal mb-1">Tanggal Lahir</label>
+              <div class="flex gap-2"><input id="tgl-lahir" type="date" class="flex-1 p-3 rounded-lg border-2 border-gray-300 bg-white/50"><button type="button" class="px-3 py-2 bg-gray-200 rounded-md" data-rand="tgl">Random</button></div>
+            </div>
+            <div>
+              <label class="text-sm font-medium text-charcoal mb-1">Golongan Darah</label>
+              <div class="flex gap-2">
+                <select id="gol-darah" class="flex-1 p-3 rounded-lg border-2 border-gray-300 bg-white/50">
+                  <option value="">-- Pilih --</option><option>A</option><option>B</option><option>AB</option><option>O</option>
+                </select>
+                <button type="button" class="px-3 py-2 bg-gray-200 rounded-md" data-rand="gol">Random</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agama, Status, Kewarganegaraan -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="text-sm font-medium text-charcoal mb-1">Agama</label>
+              <div class="flex gap-2"><select id="agama" class="flex-1 p-3 rounded-lg border-2 border-gray-300 bg-white/50"><option value="">-- Pilih --</option><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option><option>Konghucu</option></select><button type="button" class="px-3 py-2 bg-gray-200 rounded-md" data-rand="agama">Random</button></div>
+            </div>
+            <div>
+              <label class="text-sm font-medium text-charcoal mb-1">Status Perkawinan</label>
+              <div class="flex gap-2"><select id="status" class="flex-1 p-3 rounded-lg border-2 border-gray-300 bg-white/50"><option value="">-- Pilih --</option><option>Belum Kawin</option><option>Kawin</option><option>Cerai Hidup</option><option>Cerai Mati</option></select><button type="button" class="px-3 py-2 bg-gray-200 rounded-md" data-rand="status">Random</button></div>
+            </div>
+            <div>
+              <label class="text-sm font-medium text-charcoal mb-1">Kewarganegaraan</label>
+              <div class="flex gap-2"><input id="kewarganegaraan" value="WNI" class="flex-1 p-3 rounded-lg border-2 border-gray-300 bg-white/50"><button type="button" class="px-3 py-2 bg-gray-200 rounded-md" data-rand="kew">Random</button></div>
+            </div>
+          </div>
+
+          <!-- Durasi menginap -->
+          <div class="mt-3">
+            <label class="text-sm font-medium text-charcoal mb-1">Durasi menginap (malam)</label>
+            <div class="flex gap-2 items-center">
+              <input id="durasi-malam" type="number" min="1" value="1" class="w-28 p-3 rounded-lg border-2 border-gray-300 bg-white/50">
+              <button type="button" class="px-3 py-2 bg-gray-200 rounded-md" data-rand="durasi">Random</button>
+              <p id="checkout-preview" class="text-sm text-gray-500 ml-4">Check-out: -</p>
+            </div>
+          </div>
+
+          <div class="pt-4">
+            <button id="submit-btn" type="submit" class="w-full py-3 bg-gold-accent text-charcoal rounded-lg font-semibold">Kirim ke Firebase</button>
+          </div>
+
+          <div id="submission-notice" class="h-6 text-center text-sm mt-2"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="mt-12 p-4 text-center text-sm text-charcoal bg-soft-white/70 border-t border-gray-200">
+  <p>&copy; 2025 Mason Pine Hotel Bandung. All Rights Reserved.</p>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+
+<script>
+  // ====== Firebase config (gunakan milik Anda jika perlu) ======
+  const firebaseConfig = {
+    apiKey: "AIzaSyAECYMQjQHSMgsZppjIm59EC62CCkhRhyc",
+    authDomain: "databasehotelpine.firebaseapp.com",
+    databaseURL: "https://databasehotelpine-default-rtdb.asia-southeast1.firebasedatabase.app/",
+    projectId: "databasehotelpine",
+    storageBucket: "databasehotelpine.firebasestorage.app",
+    messagingSenderId: "335512492662",
+    appId: "1:335512492662:web:746075b144aed794d5dd57"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  // Sanitasi (angka hanya untuk ID/NIK, teks tanpa koma/newline)
+  function sanitizeDigits(v){ if(!v && v !== 0) return ''; return String(v).replace(/\D+/g,''); }
+  function sanitizeText(v){ if(v === undefined || v === null) return ''; return String(v).replace(/[,\r\n]+/g,' ').trim(); }
+  // sanitasi alfanumerik: hanya huruf dan angka
+  function sanitizeAlnum(v){ if(v === undefined || v === null) return ''; return String(v).replace(/[^A-Za-z0-9]+/g,''); }
+
+  // helper random generators
+  function randDigits(len){ let s=''; for(let i=0;i<len;i++) s += Math.floor(Math.random()*10); return s; }
+  // random alfanumerik untuk ID e-KTP
+  function randAlphaNum(len){
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let s = '';
+    for (let i = 0; i < len; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+    return s;
+  }
+  function randPick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  function randDate(start=1955,end=2002){ const y=Math.floor(Math.random()*(end-start+1))+start; const m=String(Math.floor(Math.random()*12)+1).padStart(2,'0'); const d=String(Math.floor(Math.random()*28)+1).padStart(2,'0'); return `${y}-${m}-${d}`; }
+
+  // load room state and disabled if already picked in registrations OR marked unavailable in DB
+  async function loadRoomOptions(){
+    const sel = document.getElementById('room-select');
+    sel.innerHTML = '<option value="">-- Memuat --</option>';
+    document.getElementById('proceed-btn').disabled = true;
+
+    try {
+      // baca semua registrasi dan ambil last column sebagai pilihan kamar -> set terpakai
+      const regSnap = await db.ref('registrations').once('value');
+      const used = new Set();
+      if (regSnap.exists()){
+        regSnap.forEach(ch=>{
+          const val = ch.val();
+          // kalau format string "ID - ( ... , pilihan kamar)" -> parse last field after last comma inside parentheses
+          if (typeof val === 'string') {
+            const m = val.split('(').pop().split(')').shift(); // " NIK, Nama, ..., pilihan kamar"
+            if (m) {
+              const parts = m.split(',');
+              const last = parts[parts.length -1] ? parts[parts.length-1].trim() : '';
+              const digits = sanitizeDigits(last);
+              if (digits) used.add(digits);
+            }
+          }
+        });
+      }
+
+      // ensure rooms node exists in DB (1..10)
+      const roomsRef = db.ref('rooms');
+      let roomsSnap = await roomsRef.once('value');
+      if (!roomsSnap.exists() || roomsSnap.numChildren() === 0) {
+        const initial = {};
+        for (let i=1;i<=10;i++) initial[String(i)] = { number:String(i), type:'Standard', available:true };
+        await roomsRef.set(initial);
+        roomsSnap = await roomsRef.once('value');
+      }
+
+      // build select 1..10, disable if DB says available=false OR used set
+      sel.innerHTML = '';
+      const prompt = document.createElement('option'); prompt.value=''; prompt.textContent='-- Pilih kamar --'; sel.appendChild(prompt);
+
+      for (let i=1;i<=10;i++){
+        const key = String(i);
+        const node = roomsSnap.child(key).val() || { number: key, available: true };
+        const numDigits = sanitizeDigits(node.number || key) || key;
+        const dbUnavailable = node.available === false;
+        const reservedByRegistrations = used.has(numDigits);
+        const option = document.createElement('option');
+        option.value = key;
+        option.textContent = `Kamar ${key}` + (dbUnavailable || reservedByRegistrations ? ' — Terisi' : '');
+        option.disabled = dbUnavailable || reservedByRegistrations;
+        sel.appendChild(option);
+      }
+
+    } catch (err) {
+      console.error('loadRoomOptions:', err);
+      sel.innerHTML = '<option value="">-- Gagal memuat --</option>';
+    }
+  }
+
+  // show/hide next step
+  const proceedBtn = document.getElementById('proceed-btn');
+  const roomSelect = document.getElementById('room-select');
+  const stepForm = document.getElementById('step-form');
+  const stepRoom = document.getElementById('step-room');
+  const pickedRoomEl = document.getElementById('picked-room');
+
+  roomSelect.addEventListener('change', () => {
+    proceedBtn.disabled = !roomSelect.value;
+  });
+
+  proceedBtn.addEventListener('click', () => {
+    if (!roomSelect.value) return;
+    pickedRoomEl.textContent = `Kamar dipilih: ${roomSelect.value}`;
+    stepForm.classList.remove('hidden');
+    stepRoom.classList.add('mb-6');
+    // scroll to form for clarity
+    stepForm.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  document.getElementById('refresh-rooms').addEventListener('click', loadRoomOptions);
+
+  // NFC scanning (fills only ID e-KTP; requires browser that supports Web NFC)
+  async function startNFCScan(){
+    const status = document.getElementById('nfc-status');
+    if (!('NDEFReader' in window)) { status.textContent = 'Web NFC tidak didukung.'; return; }
+    try {
+      const ndef = new NDEFReader();
+      await ndef.scan();
+      status.textContent = 'Menunggu NFC...';
+      ndef.onreadingerror = () => status.textContent = 'Gagal membaca NFC.';
+      ndef.onreading = (event) => {
+         let raw = event.serialNumber || '';
+         if (!raw) {
+           const decoder = new TextDecoder();
+           for(const r of event.message.records){
+            try { raw += decoder.decode(r.data); } catch {}
+          }
+        }
+        const alnum = sanitizeAlnum(raw);
+        if (alnum) {
+          document.getElementById('id-ektp-input').value = alnum;
+          status.textContent = 'ID e‑KTP terisi dari NFC (alfanumerik).';
+        } else {
+          status.textContent = 'Tag terbaca, tetapi tidak ada karakter alfanumerik.';
+        }
+      };
+    } catch (err) {
+      status.textContent = 'Izin/pemindaian NFC gagal: ' + (err && err.message ? err.message : err);
+    }
+  }
+
+  // Bind NFC buttons
+  document.getElementById('nfc-scan-button').addEventListener('click', startNFCScan);
+  document.getElementById('nfc-simulate-button').addEventListener('click', ()=> {
+    // simulate ID-only fill (alfanumerik) for NFC button
+    document.getElementById('id-ektp-input').value = randAlphaNum(18);
+    document.getElementById('nfc-status').textContent = 'Simulasi: ID e‑KTP terisi (angka).';
+  });
+
+  // Random per-field binding
+  const randMap = {
+    'id-ektp': ()=> randAlphaNum(18),
+    'nik': ()=> randDigits(16),
+    'nama': ()=> `${randPick(['Fulan','Budi','Siti','Rani','Gilang','Putri','Andi'])} ${randPick(['Santoso','Rahman','Wijaya','Pratama','Lestari'])}`,
+    'tempat': ()=> randPick(['Bandung','Jakarta','Surabaya','Yogyakarta','Semarang','Medan']),
+    'tgl': ()=> randDate(),
+    'gol': ()=> randPick(['A','B','AB','O']),
+    'agama': ()=> randPick(['Islam','Kristen','Katolik','Hindu','Buddha','Konghucu']),
+    'status': ()=> randPick(['Belum Kawin','Kawin','Cerai Hidup','Cerai Mati']),
+    'kew': ()=> randPick(['WNI','WNA']),
+    'durasi': ()=> String(Math.floor(Math.random()*7)+1) // 1..7 malam
+  };
+
+  document.querySelectorAll('button[data-rand]').forEach(btn => {
+    btn.addEventListener('click', ()=> {
+      const t = btn.getAttribute('data-rand');
+      let val = randMap[t] ? randMap[t]() : '';
+      if (t === 'id-ektp') val = sanitizeAlnum(val);
+      if (t === 'nik') val = sanitizeDigits(val);
+      if (t === 'nama' || t === 'tempat' || t === 'agama' || t === 'status' || t === 'kew') val = sanitizeText(val);
+      if (t === 'tgl') val = val;
+      if (t === 'durasi') val = Math.max(1, parseInt(val,10) || 1);
+      const targetMap = {
+        'id-ektp': 'id-ektp-input','nik':'nik-input','nama':'nama',
+        'tempat':'tempat-lahir','tgl':'tgl-lahir','gol':'gol-darah',
+        'agama':'agama','status':'status','kew':'kewarganegaraan',
+        'durasi':'durasi-malam'
+      };
+      const el = document.getElementById(targetMap[t]);
+      if (el) el.value = val;
+      if (t === 'durasi') updateCheckoutPreview();
+    });
+  });
+
+  // Random All
+  document.getElementById('random-all').addEventListener('click', ()=>{
+    // ensure a room selected
+    if (!roomSelect.value) { alert('Pilih kamar dahulu.'); return; }
+    // fill all fields randomly
+    document.getElementById('id-ektp-input').value = randAlphaNum(18);
+    document.getElementById('nik-input').value = randDigits(16);
+    document.getElementById('nama').value = `${randPick(['Fulan','Budi','Siti','Rani','Gilang','Putri'])} ${randPick(['Santoso','Rahman','Wijaya','Saputra','Lestari'])}`;
+    document.getElementById('tempat-lahir').value = randPick(['Bandung','Jakarta','Surabaya','Semarang']);
+    document.getElementById('tgl-lahir').value = randDate();
+    document.getElementById('gol-darah').value = randPick(['A','B','AB','O']);
+    document.getElementById('agama').value = randPick(['Islam','Kristen','Katolik','Hindu']);
+    document.getElementById('status').value = randPick(['Belum Kawin','Kawin']);
+    document.getElementById('kewarganegaraan').value = randPick(['WNI','WNA']);
+    document.getElementById('durasi-malam').value = String(Math.floor(Math.random()*7)+1);
+    updateCheckoutPreview();
+    document.getElementById('nfc-status').textContent = 'Simulasi: semua field terisi acak.';
+  });
+
+  // keep ID alfanumerik dan NIK digits-only while typing
+  ['id-ektp-input','nik-input'].forEach(id=>{
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (id === 'id-ektp-input') {
+      el.addEventListener('input', e => { e.target.value = sanitizeAlnum(e.target.value); });
+    } else {
+      el.addEventListener('input', e => { e.target.value = sanitizeDigits(e.target.value); });
+    }
+  });
+
+  // update checkout preview when durasi changes or when a room picked
+  function updateCheckoutPreview(){
+    const nights = parseInt(document.getElementById('durasi-malam').value || '1', 10) || 1;
+    const checkout = new Date(Date.now() + nights * 24*60*60*1000);
+    const checkoutStr = checkout.toISOString().split('T')[0];
+    document.getElementById('checkout-preview').textContent = 'Check-out: ' + checkoutStr;
+    // also show in picked-room area
+    const pr = document.getElementById('picked-room');
+    if(pr && roomSelect.value) pr.textContent = `Kamar dipilih: ${roomSelect.value} — ${nights} malam (keluar ${checkoutStr})`;
+  }
+  // bind durasi input to preview
+  document.getElementById('durasi-malam').addEventListener('input', updateCheckoutPreview);
+
+  // SUBMIT: push single string "ID - ( NIK, Nama, Tempat Lahir, Tanggal Lahir, Golongan Darah, Agama, Status Perkawinan, Kewarganegaraan, pilihan kamar, checkout )"
+  document.getElementById('registrasi-form').addEventListener('submit', async (ev)=>{
+    ev.preventDefault();
+    const notice = document.getElementById('submission-notice');
+    notice.textContent = '';
+    // require room selected
+    const chosenRoom = roomSelect.value;
+    if (!chosenRoom) { notice.textContent = 'Silakan pilih kamar terlebih dahulu.'; notice.className='text-xs text-red-600 text-center'; return; }
+
+    // gather sanitized values
+    const idE = sanitizeAlnum(document.getElementById('id-ektp-input').value || '');
+    const nik = sanitizeDigits(document.getElementById('nik-input').value || '');
+    const nama = sanitizeText(document.getElementById('nama').value || '');
+    const tempat = sanitizeText(document.getElementById('tempat-lahir').value || '');
+    const tgl = sanitizeText(document.getElementById('tgl-lahir').value || '');
+    const gol = sanitizeText(document.getElementById('gol-darah').value || '');
+    const agama = sanitizeText(document.getElementById('agama').value || '');
+    const status = sanitizeText(document.getElementById('status').value || '');
+    const kew = sanitizeText(document.getElementById('kewarganegaraan').value || '');
+    const nights = Math.max(1, parseInt(document.getElementById('durasi-malam').value||'1',10) || 1);
+    const checkout = new Date(Date.now() + nights*24*60*60*1000);
+    const checkoutStr = checkout.toISOString().split('T')[0];
+
+    if (!nama) { notice.textContent = 'Nama harus diisi.'; notice.className='text-xs text-red-600 text-center'; return; }
+
+    // build sent string (append checkoutStr as last item)
+    const inner = [ nik, nama, tempat, tgl, gol, agama, status, kew, chosenRoom, checkoutStr ].map(v => v ?? '').join(', ');
+    const finalString = `${idE} - (${inner})`;
+
+    try {
+      // push single string (not object / not under rooms)
+      const ref = await db.ref('registrations').push(finalString);
+
+      // update only metadata on rooms/<chosenRoom> (tidak membuat child 'registration')
+      await db.ref(`rooms/${chosenRoom}`).update({
+        available:false,
+        reservedAt:new Date().toISOString(),
+        reservedUntil: checkoutStr,
+        reservedByRegistrationId: ref.key
+      });
+
+      // notify success
+      notice.textContent = `Terkirim — ID ${ref.key}`;
+      notice.className = 'text-xs text-green-600 text-center';
+
+      // disable selected option to avoid duplicate reservation in UI
+      const selOpt = roomSelect.querySelector(`option[value="${chosenRoom}"]`);
+      if (selOpt) { selOpt.disabled = true; selOpt.textContent += ' — Terisi'; }
+      // hide form or reset as required
+      stepForm.classList.add('hidden');
+
+    } catch(err) {
+      console.error(err);
+      notice.textContent = 'Gagal mengirim ke Firebase. Periksa console.';
+      notice.className = 'text-xs text-red-600 text-center';
+    }
+  });
+
+  // initial load
+  loadRoomOptions();
+</script>
+
+</body>
+</html>

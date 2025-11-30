@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mason Pine Hotel - Home</title>
+    <!-- Memuat Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Fonts dan Custom CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- LINK KE FILE CSS UTAMA (pastikan style.css tersedia) -->
+    <link rel="stylesheet" href="style.css"> 
+    
+    <script>
+        // Konfigurasi Tailwind untuk palet warna premium dan font
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        'charcoal': '#1E293B', 
+                        'gold-accent': '#C9B16E', 
+                        'gold-light': '#F5E6CC', 
+                        'soft-white': '#F9FAFB', 
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen font-sans">
+
+    <!-- Header & Navigation Bar (Common to all pages) -->
+    <header class="fixed top-0 left-0 w-full z-50 p-4 luxury-shadow bg-soft-white/80 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo/Nama Hotel -->
+            <a href="index.html" class="text-2xl font-serif font-extrabold text-charcoal tracking-wider">
+                Mason <span class="text-gold-accent">Pine</span>
+            </a>
+            <!-- Nav Links -->
+            <nav class="flex space-x-8 text-sm font-semibold uppercase">
+                <!-- Link Home Aktif -->
+                <a href="index.html" class="nav-link pb-1 transition-colors duration-200 text-gold-accent border-b-2 border-gold-accent">Home</a>
+                <a href="layanan.html" class="nav-link pb-1 transition-colors duration-200 text-charcoal hover:text-gold-accent">Layanan & Fasilitas</a>
+                <a href="kamar.html" class="nav-link pb-1 transition-colors duration-200 text-charcoal hover:text-gold-accent">Pilihan Kamar</a>
+                <a href="registrasi.html" class="nav-link pb-1 transition-colors duration-200 text-charcoal hover:text-gold-accent">Registrasi</a>
+                <a href="services.html" class="nav-link pb-1 transition-colors duration-200 text-charcoal hover:text-gold-accent">Services</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pt-16 max-w-7xl mx-auto p-4">
+
+        <!-- HOME PAGE CONTENT -->
+        <section id="home-page" class="min-h-[calc(100vh-64px)] flex items-center justify-center relative">
+            
+            <!-- Elemen Latar Belakang - Memanggil gambar dari CSS -->
+            <div class="hero-background absolute inset-0 top-16 -z-10 overflow-hidden">
+                <div class="carousel relative w-full h-full">
+                    <img src="assets/HOME.jpeg" alt="Lobby 1" class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-[900ms]">
+                    <img src="assets/HOME2.jpeg" alt="Lobby 2" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-[900ms]">
+                    <img src="assets/HOME3.jpeg" alt="Lobby 3" class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-[900ms]">
+                </div>
+                <div class="absolute inset-0 bg-charcoal/40 pointer-events-none"></div>
+            </div>
+            
+            <div class="text-center p-8 md:p-16 rounded-2xl w-full max-w-4xl text-white z-10" style="background-color: rgba(0, 0, 0, 0.3); backdrop-filter: blur(8px);">
+                <h1 class="text-6xl md:text-8xl font-serif font-thin mb-4 tracking-wider">
+                    The Luxury of <span class="text-gold-accent font-normal italic">Pine</span>
+                </h1>
+                <p class="text-xl md:text-2xl font-light mb-8 font-sans">
+                    Pengalaman menginap mewah tak tertandingi di jantung Kota Baru Parahyangan.
+                </p>
+                <a href="registrasi.html" class="inline-block bg-gold-accent text-charcoal font-semibold py-3 px-10 rounded-full luxury-shadow uppercase tracking-widest hover:bg-gold-light transition duration-300 transform hover:scale-105">
+                    Mulai Registrasi Eksklusif
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Minimalis (Common to all pages) -->
+    <footer class="mt-12 p-4 text-center text-sm text-charcoal bg-soft-white/70 border-t border-gray-200">
+        <p>&copy; 2025 Mason Pine Hotel Bandung. All Rights Reserved. UI Design by Layza.</p>
+    </footer>
+
+    <!-- LINK KE FILE JAVASCRIPT UTAMA (pastikan script.js tersedia) -->
+    <script src="script.js"></script> 
+    <!-- tambahkan ini sebelum penutup </body> -->
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const slides = document.querySelectorAll('.slide');
+  if (!slides.length) return;
+  let current = 0;
+  const intervalMs = 2500;
+  setInterval(() => {
+    slides[current].classList.replace('opacity-100','opacity-0');
+    current = (current + 1) % slides.length;
+    slides[current].classList.replace('opacity-0','opacity-100');
+  }, intervalMs);
+});
+</script>
+</body>
+</html>
